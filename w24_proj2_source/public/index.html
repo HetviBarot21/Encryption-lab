@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Secure Messenger - Double Ratchet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Secure Messenger</h1>
+            <p class="subtitle">End-to-End Encrypted Chat</p>
+        </header>
+
+        <!-- Setup Section -->
+        <div id="setup-section" class="section">
+            <h2>Setup Your Identity</h2>
+            <div class="form-group">
+                <label for="username">Your Username:</label>
+                <input type="text" id="username" placeholder="Enter your username" />
+                <button id="generate-cert-btn" class="btn btn-primary">Generate Certificate</button>
+            </div>
+            <div id="cert-status" class="status-box hidden">
+                <p>Certificate generated for: <strong id="current-user"></strong></p>
+            </div>
+        </div>
+
+        <!-- Add Contact Section -->
+        <div id="contact-section" class="section hidden">
+            <h2>Add Contact</h2>
+            <div class="form-group">
+                <label for="contact-name">Contact Username:</label>
+                <input type="text" id="contact-name" placeholder="Enter contact username" />
+                <button id="add-contact-btn" class="btn btn-secondary">Add Contact</button>
+            </div>
+            <div id="contacts-list" class="contacts-list">
+                <h3>Your Contacts:</h3>
+                <ul id="contacts-ul"></ul>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div id="chat-section" class="section hidden">
+            <h2>Chat</h2>
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <h3>Conversations</h3>
+                    <ul id="conversations-list"></ul>
+                </div>
+                <div class="chat-main">
+                    <div id="chat-header" class="chat-header">
+                        <span id="chat-with">Select a contact to start chatting</span>
+                    </div>
+                    <div id="messages-container" class="messages-container"></div>
+                    <div class="message-input-container">
+                        <input type="text" id="message-input" placeholder="Type your message..." disabled />
+                        <button id="send-btn" class="btn btn-primary" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
